@@ -1,55 +1,69 @@
-# Prerequisites
-*.d
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
 
-# Linker output
-*.ilk
-*.map
-*.exp
+#include <stdio.h>
+#include <string.h>
 
-# Precompiled Headers
-*.gch
-*.pch
+int main()
+{
+    char word[] = "APPLE";
+    char display[10];
+    char ch;
+    int i, found;
+    int chances = 5;
+    int len;
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+    len = strlen(word);
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+    // Initialize display array
+    for(i = 0; i < len; i++)
+    {
+        display[i] = '_';
+    }
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+    display[len] = '\0';
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
+    printf("===== HANGMAN WORD GAME =====\n");
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+    while(chances > 0 && strcmp(display, word) != 0)
+    {
+        printf("\nWord: %s\n", display);
+        printf("Chances left: %d\n", chances);
 
-# debug information files
-*.dwo
+        printf("Enter a letter: ");
+        scanf(" %c", &ch);
+
+        found = 0;
+
+        for(i = 0; i < len; i++)
+        {
+            if(word[i] == ch)
+            {
+                display[i] = ch;
+                found = 1;
+            }
+        }
+
+        if(found == 1)
+        {
+            printf("Correct guess!\n");
+        }
+        else
+        {
+            chances--;
+            printf("Wrong guess!\n");
+        }
+    }
+
+    if(strcmp(display, word) == 0)
+    {
+        printf("\nYOU WIN!\n");
+        printf("The word is %s\n", word);
+    }
+    else
+    {
+        printf("\nGAME OVER!\n");
+        printf("The word was %s\n", word);
+    }
+
+    return 0;
+}
